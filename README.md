@@ -1,13 +1,22 @@
 # NavigationGestureKit
 
-NavigationGestureKit is a lightweight Swift package that adds full‑width swipe‑back gestures to UINavigationController and WKWebView. A SwiftUI ViewModifier is included, so you can adopt it in both UIKit and SwiftUI projects with just a few lines of code.
+Add full-width swipe-back gestures to a navigation stack or a `WKWebView`.
 
-## Features
-- `NavigationBackSwipeHandler` enables a full-width back swipe for `UINavigationController` stacks.
-- `WebViewFullWidthBackSwipeHandler` allows full-width swipe gestures in `WKWebView`.
+## Installation
+
+Use Swift 6.1 or later and target iOS 17 or later. In Xcode, add
+[NavigationGestureKit](https://github.com/lynns-lab/NavigationGestureKit)
+as a Swift package dependency and link the `NavigationGestureKit` product.
+
+The handlers reuse the targets of UIKit's gesture recognizers through
+undocumented keys. Check gesture behavior on the OS versions your app supports.
 
 ## Usage
+
 ### SwiftUI
+
+Apply the modifier inside your navigation stack.
+
 ```swift
 import SwiftUI
 import NavigationGestureKit
@@ -22,8 +31,14 @@ struct ContentView: View {
     }
 }
 ```
+
 ### UIKit
+
+Keep the handler alive and configure it once the view controller belongs to
+a navigation controller.
+
 ```swift
+import UIKit
 import NavigationGestureKit
 
 class RootViewController: UIViewController {
@@ -36,6 +51,22 @@ class RootViewController: UIViewController {
 }
 ```
 
+### WebKit
+
+Enable back and forward navigation before installing the gesture. The web
+view retains the handler.
+
+```swift
+import WebKit
+import NavigationGestureKit
+
+@MainActor
+func enableBackSwipe(in webView: WKWebView) {
+    webView.allowsBackForwardNavigationGestures = true
+    webView.addFullWidthBackSwipeGesture()
+}
+```
+
 ## Apps Using
 
 <p float="left">
@@ -43,4 +74,5 @@ class RootViewController: UIViewController {
 </p>
 
 ## License
-Distributed under the MIT License. See `LICENSE` for details.
+
+[MIT](LICENSE)
